@@ -1,6 +1,11 @@
 // Auto-generated from approved GitHub Issues. Do not edit manually.
 window.GUESTBOOK = [
   {
+    "name": "SGT. Corona",
+    "message": "Just wanted to say i love this community and if it wasn't for you i wouldn't have heard of the people im currently following and I really appreciate it",
+    "date": "2026-11-28"
+  },
+  {
     "name": "Unc Crane",
     "message": "I would have never met some of the best friends I’ve ever had if this goopy green slime didn’t decide to abuse alcohol while playing Dark Souls and uploading it to YouTube. Love you Goopy, love you Goop Gang 💚",
     "date": "2026-11-28"
