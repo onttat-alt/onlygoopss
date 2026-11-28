@@ -63,13 +63,31 @@ function validate(name, message) {
   if (name.length > MAX_NAME || message.length > MAX_MESSAGE) return 'That’s too long.';
   if (LINKISH.test(name) || LINKISH.test(message)) return 'No links or emails, sorry.';
   if (hasSlur(name) || hasSlur(message)) return 'Your message has language that isn’t allowed here.';
-  if (!cfg.web3formsKey) return 'The guestbook isn’t set up yet.';
+  if (!cfg.guestbookEndpoint && !cfg.web3formsKey) return 'The guestbook isn’t set up yet.';
   return null;
 }
 
 async function send(name, message) {
   const cfg = getCfg();
   const date = new Date().toISOString().slice(0, 10);
+
+  if (cfg.guestbookEndpoint) {
+    const res = await fetch(cfg.guestbookEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name,
+        message,
+        date,
+        web3formsKey: cfg.web3formsKey,
+      }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok || body.ok === false) {
+      throw new Error(body.error ?? `HTTP ${res.status}`);
+    }
+    return;
+  }
 
   const res = await fetch('https://api.web3forms.com/submit', {
     method: 'POST',
@@ -86,23 +104,6 @@ async function send(name, message) {
   });
   const body = await res.json().catch(() => ({}));
   if (!res.ok || body.success === false) throw new Error(body.message ?? `HTTP ${res.status}`);
-
-  // GitHub Issue otomatik acma (token tanimliysa)
-  if (cfg.githubToken && cfg.githubRepo) {
-    await fetch(`https://api.github.com/repos/${cfg.githubRepo}/issues`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${cfg.githubToken}`,
-        Accept: 'application/vnd.github+json',
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        title: `Guestbook: ${name}`,
-        body: `**Name:** ${name}\n**Date:** ${date}\n\n**Message:**\n${message}`,
-        labels: ['guestbook'],
-      }),
-    }).catch((err) => console.warn('GitHub issue creation failed:', err));
-  }
 }
 
 form.addEventListener('submit', async (e) => {

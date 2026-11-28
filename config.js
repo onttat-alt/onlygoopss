@@ -7,4 +7,5 @@ window.ONLYGOOPS_CONFIG = {
   milestoneStep: 10000,
   // https://web3forms.com - free, the key only lets people email you
   web3formsKey: '377fbe29-5534-47e7-8529-586cc181ec56',
+  guestbookEndpoint: 'https://onlygoops-guestbook.goopybguestbook.workers.dev/',
 };
