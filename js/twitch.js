@@ -1,53 +1,50 @@
-// Twitch embeds only load over https and need the page's hostname as `parent`.
-const embeddable = location.protocol === 'https:';
-const parent = encodeURIComponent(location.hostname);
+(function () {
+  const cfg = window.ONLYGOOPS_CONFIG || {};
+  const channel = cfg.twitch || "goopyb";
+  const isHttp = location.protocol === "http:" || location.protocol === "https:";
+  const parent = isHttp ? location.hostname : "onttat-alt.github.io";
 
-// Accepts the links Twitch's "Share" button gives you:
-//   https://clips.twitch.tv/SlugHere
-//   https://www.twitch.tv/goopyb/clip/SlugHere
-const CLIP_URL = /^https:\/\/(?:clips\.twitch\.tv\/|(?:www\.|m\.)?twitch\.tv\/\w+\/clip\/)([\w-]+)/;
-
-function embed(src, title) {
-  const frame = document.createElement('iframe');
-  frame.src = src;
-  frame.title = title;
-  frame.loading = 'lazy';
-  frame.allowFullscreen = true;
-  return frame;
-}
-
-function clipCard({ slug, url, title }) {
-  const card = document.createElement('article');
-  card.className = 'card clip';
-  card.innerHTML = `
-    <div class="ph"></div>
-    <div class="clip-body">
-      <h3></h3>
-      <a class="social" target="_blank" rel="noopener">Watch on Twitch</a>
-    </div>`;
-  card.querySelector('h3').textContent = title || 'Clip';
-  card.querySelector('a').href = url;
-  if (embeddable) {
-    card.querySelector('.ph').append(
-      embed(`https://clips.twitch.tv/embed?clip=${slug}&parent=${parent}&autoplay=false`, title || 'Twitch clip'),
-    );
+  const playerEl = document.getElementById("player");
+  if (playerEl) {
+    playerEl.classList.remove("ph");
+    playerEl.innerHTML = `
+      <iframe
+        src="https://player.twitch.tv/?channel=${encodeURIComponent(channel)}&parent=${encodeURIComponent(parent)}"
+        allowfullscreen
+        style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"
+      ></iframe>`;
   }
-  return card;
-}
 
-if (embeddable && /^\w{3,25}$/.test(SITE.twitch)) {
-  document.querySelector('#player').append(
-    embed(`https://player.twitch.tv/?channel=${SITE.twitch}&parent=${parent}&muted=true&autoplay=false`, `${SITE.twitch} on Twitch`),
-  );
-}
+  const clipsEl = document.getElementById("clips");
+  const clips = Array.isArray(window.ONLYGOOPS_CLIPS) ? window.ONLYGOOPS_CLIPS : [];
+  if (clipsEl && clips.length > 0) {
+    clipsEl.innerHTML = clips
+      .map((clip) => {
+        const title = String(clip.title || "Twitch Clip").replace(/"/g, "&quot;");
+        const clipUrl = clip.url || `https://www.twitch.tv/${encodeURIComponent(channel)}/clips`;
+        const embedSrc = clip.slug
+          ? `https://clips.twitch.tv/embed?clip=${encodeURIComponent(clip.slug)}&parent=${encodeURIComponent(parent)}`
+          : "";
 
-const clips = (window.CLIPS ?? [])
-  .map(({ url, title }) => {
-    const slug = url?.match(CLIP_URL)?.[1];
-    return slug && { slug, url, title };
-  })
-  .filter(Boolean);
+        if (embedSrc) {
+          return `
+            <div class="card">
+              <iframe
+                src="${embedSrc}"
+                title="${title}"
+                allowfullscreen
+                style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px"
+              ></iframe>
+              <p style="margin-top:8px;font-weight:700">${title}</p>
+            </div>`;
+        }
 
-if (clips.length) {
-  document.querySelector('#clips').replaceChildren(...clips.map(clipCard));
-}
+        return `
+          <a class="card" href="${clipUrl}" target="_blank" rel="noopener">
+            ${clip.thumb ? `<img src="${clip.thumb}" alt="" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px">` : ""}
+            <p style="margin-top:8px;font-weight:700">${title}</p>
+          </a>`;
+      })
+      .join("");
+  }
+})();
