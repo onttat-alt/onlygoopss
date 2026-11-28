@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Streams | OnlyGoops</title>
+  <meta name="description" content="Fan site for Goopy: channel stats, streams, clips, merch and a guestbook.">
+  <meta name="theme-color" content="#1e1235">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon-48.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="OnlyGoops">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;600;800;900&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="index.html">Only<span>Goops</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="streams.html" aria-current="page">Streams</a>
+      <a href="stats.html">Stats</a>
+      <a href="guestbook.html">Guestbook</a>
+      <a href="https://goopygd-shop.fourthwall.com/" target="_blank" rel="noopener">Merch</a>
+    </nav>
+    <a class="btn btn--pink btn--sm" href="https://www.youtube.com/@GoopyGD?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head spread">
+      <div>
+        <h1>Streams</h1>
+        <p class="muted">Goopy streams on Twitch at <a href="https://www.twitch.tv/goopyb" target="_blank" rel="noopener">twitch.tv/goopyb</a>.</p>
+      </div>
+      <a class="btn btn--purple" href="https://www.twitch.tv/goopyb" target="_blank" rel="noopener">Follow on Twitch</a>
+    </div>
+
+    <div id="player" class="ph player"><p>The player loads on the live site.</p></div>
+
+    <section>
+      <div class="spread">
+        <h2>Clips</h2>
+        <a class="btn btn--sm" href="https://www.twitch.tv/goopyb/clips" target="_blank" rel="noopener">All clips</a>
+      </div>
+      <div id="clips" class="grid">
+        <p class="empty">No clips yet.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>OnlyGoops is a fan site. Not affiliated with YouTube or Twitch.</p>
+      <nav>
+        <a href="https://www.youtube.com/@GoopyGD" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.twitch.tv/goopyb" target="_blank" rel="noopener">Twitch</a>
+        <a href="https://goopygd-shop.fourthwall.com/" target="_blank" rel="noopener">Merch</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="data/clips.js"></script>
+  <script src="js/twitch.js"></script>
+</body>
+</html>

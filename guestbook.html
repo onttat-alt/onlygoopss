@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Guestbook | OnlyGoops</title>
+  <meta name="description" content="Fan site for Goopy: channel stats, streams, clips, merch and a guestbook.">
+  <meta name="theme-color" content="#1e1235">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon-48.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="OnlyGoops">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;600;800;900&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="index.html">Only<span>Goops</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="streams.html">Streams</a>
+      <a href="stats.html">Stats</a>
+      <a href="guestbook.html" aria-current="page">Guestbook</a>
+      <a href="https://goopygd-shop.fourthwall.com/" target="_blank" rel="noopener">Merch</a>
+    </nav>
+    <a class="btn btn--pink btn--sm" href="https://www.youtube.com/@GoopyGD?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <h1>Guestbook</h1>
+      <p class="muted">Leave Goopy a note. Everything gets read before it goes up.</p>
+    </div>
+
+    <div class="guestbook">
+      <form id="note-form" class="card card--still note-form" novalidate>
+        <h2>Sign the guestbook</h2>
+        <label>
+          Name
+          <input name="name" autocomplete="nickname" required>
+        </label>
+        <label>
+          <span class="spread" style="margin:0">Message <small id="count" class="muted">0/500</small></span>
+          <textarea name="message" rows="5" required></textarea>
+        </label>
+        <div class="trap" aria-hidden="true">
+          <input name="website" tabindex="-1" autocomplete="off">
+          <input name="botcheck" type="checkbox" tabindex="-1">
+        </div>
+        <button class="btn" type="submit">Send</button>
+        <p class="status" role="status"></p>
+        <p class="muted small">No links. Slurs get blocked.</p>
+      </form>
+
+      <div>
+        <h2 class="spread" style="font-size:1.5rem;margin-bottom:16px">Notes <small class="muted" id="entry-count">0</small></h2>
+        <div id="entries" class="card card--still entries">
+          <p class="muted">Nothing here yet.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>OnlyGoops is a fan site. Not affiliated with YouTube or Twitch.</p>
+      <nav>
+        <a href="https://www.youtube.com/@GoopyGD" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.twitch.tv/goopyb" target="_blank" rel="noopener">Twitch</a>
+        <a href="https://goopygd-shop.fourthwall.com/" target="_blank" rel="noopener">Merch</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="data/guestbook.js"></script>
+  <script src="js/filter.js"></script>
+  <script src="js/guestbook.js"></script>
+</body>
+</html>
