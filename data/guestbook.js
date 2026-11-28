@@ -1,6 +1,11 @@
 // Auto-generated from approved GitHub Issues. Do not edit manually.
 window.GUESTBOOK = [
   {
+    "name": "THE REAL DARWINISTPOPTART",
+    "message": "I don't like feet but I LOVE Goop. Best streamer! One year of since my first Goop stream already",
+    "date": "2026-11-28"
+  },
+  {
     "name": "Munchkin",
     "message": "I absolutely love the community you've created and I always look forward to the streams after long days.  Love you goopster",
     "date": "2026-11-28"
