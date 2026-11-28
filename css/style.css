@@ -208,10 +208,26 @@ section { padding: 64px 0; }
   place-items: center;
   width: 64px;
   height: 64px;
+  flex: none;
+  overflow: hidden;
   border-radius: 50%;
   background: var(--purple);
   color: #fff;
   font: 700 1.6rem var(--head);
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.friend img.avatar,
+.friend > img:first-child {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
 }
 .friend:nth-child(2) .avatar { background: var(--pink); color: #2a0420; }
 .friend:nth-child(3) .avatar { background: var(--goo); color: #10200a; }
