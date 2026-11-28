@@ -1,6 +1,11 @@
 // Auto-generated from approved GitHub Issues. Do not edit manually.
 window.GUESTBOOK = [
   {
+    "name": "Shiro",
+    "message": "Thank you Goop for streaming. I've met so many wonderful people and have had so many good laughs thanks to you and your content. Love you Goop, love you community. <3",
+    "date": "2026-11-28"
+  },
+  {
     "name": "Skye",
     "message": "ew!",
     "date": "2026-11-28"
