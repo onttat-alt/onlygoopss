@@ -1,6 +1,8 @@
 (async function () {
   const cfg = window.ONLYGOOPS_CONFIG || {};
-  if (!cfg.apiKey || !cfg.handle) return;
+  const apiKey = cfg.youtubeApiKey || cfg.apiKey;
+  const handle = cfg.youtube || cfg.handle;
+  if (!apiKey || !handle) return;
 
   const BASE = "https://www.googleapis.com/youtube/v3";
   const fmt = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
@@ -28,8 +30,8 @@
     const chUrl = new URL(`${BASE}/channels`);
     chUrl.search = new URLSearchParams({
       part: "snippet,statistics,contentDetails",
-      forHandle: cfg.handle,
-      key: cfg.apiKey
+      forHandle: handle,
+      key: apiKey
     });
 
     const chRes = await fetch(chUrl);
@@ -89,7 +91,7 @@
         part: "snippet",
         playlistId: uploadsId,
         maxResults: "7",
-        key: cfg.apiKey
+        key: apiKey
       });
 
       const plRes = await fetch(plUrl);
