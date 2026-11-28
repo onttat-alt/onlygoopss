@@ -1,4 +1,8 @@
-// Approved guestbook entries, newest first.
-// Each submission email has a `paste_this` line you can drop straight in here.
+// Auto-generated from approved GitHub Issues. Do not edit manually.
 window.GUESTBOOK = [
+  {
+    "name": "onttat",
+    "message": "goop sucks",
+    "date": "2026-11-28"
+  }
 ];
