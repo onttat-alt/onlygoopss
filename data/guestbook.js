@@ -6,6 +6,11 @@ window.GUESTBOOK = [
     "date": "2026-11-28"
   },
   {
+    "name": "Xurssugarmommy",
+    "message": "I love goop",
+    "date": "2026-11-28"
+  },
+  {
     "name": "NotDarwinistPoptart",
     "message": "I think you should give Darwin a raise and maybe some feet pics",
     "date": "2026-11-28"
