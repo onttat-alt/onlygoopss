@@ -1,6 +1,11 @@
 // Auto-generated from approved GitHub Issues. Do not edit manually.
 window.GUESTBOOK = [
   {
+    "name": "Jeep",
+    "message": "I love big daddy goop",
+    "date": "2026-11-28"
+  },
+  {
     "name": "FiliX",
     "message": "gooping all over the place rn",
     "date": "2026-11-28"
