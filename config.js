@@ -6,5 +6,5 @@ window.ONLYGOOPS_CONFIG = {
   youtubeApiKey: 'AIzaSyC5axglWOEwywBMeh2k7s1ToYUJl7wH6B0',
   milestoneStep: 10000,
   // https://web3forms.com - free, the key only lets people email you
-  web3formsKey: '',
+  web3formsKey: '377fbe29-5534-47e7-8529-586cc181ec56',
 };
