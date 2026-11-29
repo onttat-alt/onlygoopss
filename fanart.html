@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fan Art | OnlyGoops</title>
+  <meta name="description" content="Community fan art gallery for Goopy and friends.">
+  <meta name="theme-color" content="#1e1235">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon-48.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="OnlyGoops">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;600;800;900&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .fanart-card {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      cursor: pointer;
+    }
+    .fanart-thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      overflow: hidden;
+      background: var(--card-2);
+    }
+    .fanart-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+    .fanart-card:hover .fanart-thumb img {
+      transform: scale(1.04);
+    }
+    .fanart-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+    }
+    .fanart-meta h3 {
+      margin: 0;
+      font-size: 1rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .fanart-tag {
+      flex: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      color: var(--goo);
+      font-size: .78rem;
+      font-weight: 800;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgb(10 5 20 / .88);
+      backdrop-filter: blur(6px);
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox-box {
+      position: relative;
+      max-width: min(920px, 100%);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      background: var(--card);
+      border: 2px solid var(--goo);
+      border-radius: var(--radius);
+    }
+    .lightbox-box img {
+      max-width: 100%;
+      max-height: 74vh;
+      width: auto;
+      height: auto;
+      margin-inline: auto;
+      border-radius: 14px;
+      object-fit: contain;
+    }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .lightbox-bar p {
+      margin: 0;
+      font-family: var(--head);
+      font-weight: 700;
+    }
+    .lightbox-close {
+      padding: 6px 14px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--pink);
+      color: #2a0420;
+      font: 800 .9rem/1 var(--body);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="index.html">Only<span>Goops</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="streams.html">Streams</a>
+      <a href="stats.html">Stats</a>
+      <a href="guestbook.html">Guestbook</a>
+      <a href="fanart.html" aria-current="page">Fan Art</a>
+      <a href="https://goopygd-shop.fourthwall.com/" target="_blank" rel="noopener">Merch</a>
+    </nav>
+    <a class="btn btn--pink btn--sm" href="https://www.youtube.com/@GoopyGD?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <h1>Fan <span class="hl">Art</span></h1>
+      <p class="muted">Community drawings, doodles, and gooey creations.</p>
+    </div>
+
+    <section style="padding-top:28px">
+      <div id="fanart-grid" class="grid"></div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Fan art preview">
+    <div class="lightbox-box">
+      <div class="lightbox-bar">
+        <p id="lightbox-title"></p>
+        <button id="lightbox-close" class="lightbox-close" type="button">Close ✕</button>
+      </div>
+      <img id="lightbox-img" src="" alt="">
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>OnlyGoops is a fan site. Not affiliated with YouTube or Twitch.</p>
+      <nav>
+        <a href="https://www.youtube.com/@GoopyGD" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.twitch.tv/goopyb" target="_blank" rel="noopener">Twitch</a>
+        <a href="https://goopygd-shop.fourthwall.com/" target="_blank" rel="noopener">Merch</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const FAN_ART = [
+      { file: 'IMG_0315.png', title: 'Goopy Cone', tag: 'Art' },
+      { file: 'IMG_2067.png', title: 'Here!', tag: 'Sketch' },
+      { file: 'IMG_2109.png', title: 'Goo Heart', tag: 'Art' },
+      { file: 'IMG_2110.png', title: 'Melting Heart', tag: 'Art' },
+      { file: 'IMG_2138.png', title: 'Zerilium & Goopy', tag: 'Collab' },
+      { file: 'IMG_2148.png', title: 'Blush Slime', tag: 'Art' },
+      { file: 'Untitled_Artwork.png', title: 'Jester Goopy', tag: 'Art' },
+      { file: 'Untitled_Artworkk.png', title: 'Late Night Goo', tag: 'Sketch' },
+      { file: 'Untittled_Artwork.png', title: 'Goo Sketch', tag: 'Sketch' },
+    ];
+
+    const grid = document.querySelector('#fanart-grid');
+    const lightbox = document.querySelector('#lightbox');
+    const lbImg = document.querySelector('#lightbox-img');
+    const lbTitle = document.querySelector('#lightbox-title');
+    const lbClose = document.querySelector('#lightbox-close');
+
+    grid.replaceChildren(...FAN_ART.map(({ file, title, tag }) => {
+      const src = `fan art/${encodeURIComponent(file)}`;
+      const card = document.createElement('article');
+      card.className = 'card fanart-card';
+      card.innerHTML = `
+        <div class="fanart-thumb">
+          <img src="${src}" alt="${title}" loading="lazy">
+        </div>
+        <div class="fanart-meta">
+          <h3></h3>
+          <span class="fanart-tag"></span>
+        </div>
+      `;
+      card.querySelector('h3').textContent = title;
+      card.querySelector('.fanart-tag').textContent = tag;
+      card.addEventListener('click', () => {
+        lbImg.src = src;
+        lbImg.alt = title;
+        lbTitle.textContent = title;
+        lightbox.classList.add('open');
+      });
+      return card;
+    }));
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lbImg.src = '';
+    }
+
+    lbClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+  </script>
+</body>
+</html>
