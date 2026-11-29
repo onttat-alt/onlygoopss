@@ -23,20 +23,22 @@ sw.js                offline caching
 Everything lives in `config.js`.
 
 - **`youtubeApiKey`**: optional. Create one in Google Cloud (enable *YouTube Data API v3*), then restrict it to
-  this site's domain and to that one API. Without it, `stats.html` falls back to `MANUAL` in `js/stats.js`.
+  this site's domain and to that one API. Without it, `stats.html` falls back to `MANUAL` in `js/stats.js`.   *CREATED*
 - **`web3formsKey`**: get one at [web3forms.com](https://web3forms.com). It's meant to be public; it can only
-  send mail to the address you signed up with.
+  send mail to the address you signed up with. *CREATED*
 
 ## Guestbook workflow
 
-Submissions are emailed, not published. Each email has a `paste_this` line; paste it into `data/guestbook.js`
+*Submissions are emailed, not published. Each email has a `paste_this` line; paste it into `data/guestbook.js`
 to approve it, delete the line to remove it. The client-side checks (honeypots, timing, cooldown, link + slur
-filter) can be bypassed by posting straight to web3forms, so manual approval is the real gate.
+filter) can be bypassed by posting straight to web3forms, so manual approval is the real gate.* /*completely changed*/
+
+Guestbook submissions are routed to the repo's issues page, where it is possible to simply put the "approved" tag on them to make them visible on the site.
 
 ## Clips
 
 Add Twitch clip links to `data/clips.js`. Embeds only work over HTTPS on the real domain since Twitch requires
-the page hostname as `parent`.
+the page hostname as `parent`. *still manual labour, going to find a way to automate it*
 
 ## Deploying changes
 
