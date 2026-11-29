@@ -1,6 +1,11 @@
 // Auto-generated from approved GitHub Issues. Do not edit manually.
 window.GUESTBOOK = [
   {
+    "name": "D3VA2A",
+    "message": "Goop is a very goopy guy who loves taking up absurd challenges to entertain us and simultaneously ruin his sanity. 10/10 would goop.",
+    "date": "2026-11-28"
+  },
+  {
     "name": "Alexivy01",
     "message": "Goop said im his best and favorite mod and no im not lying i dont do that",
     "date": "2026-11-28"
