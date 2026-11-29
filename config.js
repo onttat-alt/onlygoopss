@@ -1,6 +1,7 @@
 window.ONLYGOOPS_CONFIG = {
   youtube: 'GoopyGD',
   twitch: 'goopyb',
+  clipsEndpoint: "https://onlygoops-clips.SENIN-SUBDOMAIN.workers.dev",
   // Optional. Without it the stats page uses the numbers in js/stats.js.
   // Lock the key to your domain in Google Cloud before committing it.
   youtubeApiKey: 'AIzaSyC5axglWOEwywBMeh2k7s1ToYUJl7wH6B0',
