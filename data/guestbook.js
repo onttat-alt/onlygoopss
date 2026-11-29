@@ -1,6 +1,11 @@
 // Auto-generated from approved GitHub Issues. Do not edit manually.
 window.GUESTBOOK = [
   {
+    "name": "Hokko",
+    "message": "Goop saved my life, I was pinned under a bus and he used his drunken power to lift it and save my life. I will forever love Goop.",
+    "date": "2026-11-29"
+  },
+  {
     "name": "darkraiarts",
     "message": "Hello goopster I love you so much",
     "date": "2026-11-29"
