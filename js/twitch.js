@@ -26,16 +26,16 @@
   }
 
   function renderClips(list, clipsEl) {
-    const sortedTop5 = [...list]
+    const sortedTop8 = [...list]
       .sort((a, b) => new Date(b.createdAt || b.created_at || 0) - new Date(a.createdAt || a.created_at || 0))
-      .slice(0, 5);
+      .slice(0, 8);
 
-    if (!sortedTop5.length) {
+    if (!sortedTop8.length) {
       clipsEl.innerHTML = `<p class="empty">No clips yet.</p>`;
       return;
     }
 
-    clipsEl.innerHTML = sortedTop5
+    clipsEl.innerHTML = sortedTop8
       .map((clip) => {
         const title = escapeHtml(clip.title || "Twitch Clip");
         const creator = escapeHtml(clip.creatorName || clip.creator_name || channel);

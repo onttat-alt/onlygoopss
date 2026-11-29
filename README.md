@@ -37,8 +37,7 @@ Guestbook submissions are routed to the repo's issues page, where it is possible
 
 ## Clips
 
-Add Twitch clip links to `data/clips.js`. Embeds only work over HTTPS on the real domain since Twitch requires
-the page hostname as `parent`. *still manual labour, going to find a way to automate it*
+Latest 8 twitch clips automatically added through the use of a CloudFlare Worker.
 
 ## Deploying changes
 
