@@ -1,6 +1,11 @@
 // Auto-generated from approved GitHub Issues. Do not edit manually.
 window.GUESTBOOK = [
   {
+    "name": "Bruzimaki",
+    "message": "Goop, i just want to say thanks for donating all of your twitch earnings to charity. Please do keep some for yourself as it is still your hard work!",
+    "date": "2026-11-30"
+  },
+  {
     "name": "Hokko",
     "message": "Goop saved my life, I was pinned under a bus and he used his drunken power to lift it and save my life. I will forever love Goop.",
     "date": "2026-11-29"
